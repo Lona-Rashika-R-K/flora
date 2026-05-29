@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Firebase Login</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial;
+      background:#eee;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+    }
+
+    .app{
+      width:360px;
+      min-height:700px;
+      background:linear-gradient(135deg,#ffc1d9,#b36bff,#ffd6ec);
+      border-radius:35px;
+      padding:30px;
+      text-align:center;
+    }
+
+    .screen{display:none;}
+    .active{display:block;}
+
+    h1{margin-top:80px;font-size:35px;}
+    .emoji{font-size:90px;margin:70px 0;}
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:30px;
+      margin-top:80px;
+    }
+
+    input{
+      width:100%;
+      padding:14px;
+      margin:10px 0;
+      border-radius:12px;
+      border:1px solid #ccc;
+      box-sizing:border-box;
+    }
+
+    button{
+      width:100%;
+      padding:15px;
+      margin:10px 0;
+      border:none;
+      border-radius:30px;
+      background:linear-gradient(90deg,#ff6b8a,#a855f7);
+      color:white;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .outline{
+      background:transparent;
+      border:2px solid white;
+    }
+
+    b,.back{
+      color:#6d28d9;
+      cursor:pointer;
+    }
+
+    .msg{
+      color:red;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div id="welcomeScreen" class="screen active">
+    <h1>Welcome =)</h1>
+    <p>Hi there! Welcome to our app</p>
+    <div class="emoji">👩‍💻</div>
+
+    <button onclick="openSignup()">Create Account</button>
+    <button class="outline" onclick="openLogin()">Log In</button>
+  </div>
+
+  <div id="signupScreen" class="screen">
+    <p class="back" onclick="openWelcome()">‹ Back</p>
+
+    <div class="card">
+      <h2>Create Your Account</h2>
+
+      <input id="signupName" placeholder="Full name">
+      <input id="signupEmail" type="email" placeholder="Email">
+      <input id="signupPassword" type="password" placeholder="Password">
+
+      <button onclick="signupUser()">Get Started</button>
+
+      <p>Already have account? <b onclick="openLogin()">Log In</b></p>
+      <p id="signupMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="loginScreen" class="screen">
+    <p class="back" onclick="openWelcome()">‹ Back</p>
+
+    <div class="card">
+      <h2>Welcome Back</h2>
+
+      <input id="loginEmail" type="email" placeholder="Email">
+      <input id="loginPassword" type="password" placeholder="Password">
+
+      <button onclick="loginUser()">Log In</button>
+      <button onclick="googleLogin()">Login with Google</button>
+
+      <p><b onclick="forgotPassword()">Forgot Password?</b></p>
+      <p>No account? <b onclick="openSignup()">Sign Up</b></p>
+
+      <p id="loginMsg" class="msg"></p>
+    </div>
+  </div>
+
+  <div id="dashboardScreen" class="screen">
+    <h1>Dashboard 🎉</h1>
+
+    <div class="card">
+      <h2>Profile</h2>
+      <p id="userEmail"></p>
+      <button onclick="logoutUser()">Logout</button>
+    </div>
+  </div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    GoogleAuthProvider,
+    signInWithPopup,
+    sendPasswordResetEmail,
+    signOut,
+    onAuthStateChanged,
+    updateProfile
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCHn_UmheFqd_Par--YdIZl6GEx6fD6gYs",
+  authDomain: "login-a16e9.firebaseapp.com",
+  projectId: "login-a16e9",
+  storageBucket: "login-a16e9.firebasestorage.app",
+  messagingSenderId: "742710438910",
+  appId: "1:742710438910:web:25657432e42bfb6b25eeaf",
+  measurementId: "G-CEKB9C8C3C"
+};
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  function hideAll(){
+    document.getElementById("welcomeScreen").classList.remove("active");
+    document.getElementById("signupScreen").classList.remove("active");
+    document.getElementById("loginScreen").classList.remove("active");
+    document.getElementById("dashboardScreen").classList.remove("active");
+  }
+
+  window.openWelcome = function(){
+    hideAll();
+    document.getElementById("welcomeScreen").classList.add("active");
+  }
+
+  window.openSignup = function(){
+    hideAll();
+    document.getElementById("signupScreen").classList.add("active");
+  }
+
+  window.openLogin = function(){
+    hideAll();
+    document.getElementById("loginScreen").classList.add("active");
+  }
+
+  window.openDashboard = function(){
+    hideAll();
+    document.getElementById("dashboardScreen").classList.add("active");
+  }
+
+  window.signupUser = async function(){
+    try{
+      const name = document.getElementById("signupName").value;
+      const email = document.getElementById("signupEmail").value;
+      const password = document.getElementById("signupPassword").value;
+
+      const userData = await createUserWithEmailAndPassword(auth,email,password);
+
+      await updateProfile(userData.user,{
+        displayName:name
+      });
+
+      document.getElementById("signupMsg").innerText = "Signup successful ✅";
+    }
+    catch(error){
+      document.getElementById("signupMsg").innerText = error.message;
+    }
+  }
+
+  window.loginUser = async function(){
+    try{
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      await signInWithEmailAndPassword(auth,email,password);
+    }
+    catch(error){
+      document.getElementById("loginMsg").innerText = error.message;
+    }
+  }
+
+  window.googleLogin = async function(){
+    try{
+      await signInWithPopup(auth,provider);
+    }
+    catch(error){
+      alert(error.message);
+    }
+  }
+
+  window.forgotPassword = async function(){
+    try{
+      const email = document.getElementById("loginEmail").value;
+      await sendPasswordResetEmail(auth,email);
+      alert("Password reset email sent");
+    }
+    catch(error){
+      alert(error.message);
+    }
+  }
+
+  window.logoutUser = async function(){
+    await signOut(auth);
+  }
+
+  onAuthStateChanged(auth,function(user){
+    if(user){
+      document.getElementById("userEmail").innerText = user.email;
+      openDashboard();
+    }
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flora Firebase Website</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<section id="loginScreen" class="screen active">
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1>Welcome</h1>
+      <p>Have a great journey ahead...</p>
+      <input type="email" id="loginEmail" placeholder="Enter Email">
+      <div class="input-box">
+        <input type="password" id="loginPassword" placeholder="Enter Password">
+        <span class="eye" onclick="togglePassword('loginPassword',this)">👁</span></div><button type="button" id="loginBtn">SIGN IN</button><button type="button" class="google-btn" id="googleBtn">SIGN IN WITH GOOGLE</button><p>Don't have account? <span class="link" id="showSignup">Sign Up</span></p><p><span class="link" id="forgotBtn">Forgot Password?</span></p><p id="loginMsg" class="msg"></p></div></div></section>
+<section id="signupScreen" class="screen"><div class="auth-container"><div class="auth-box">
+  <h1>Create Account</h1>
+  <p>Start your learning journey</p>
+  <input type="text" id="signupName" placeholder="Full Name">
+  <input type="email" id="signupEmail" placeholder="Enter Email">
+  <div class="input-box">
+    <input type="password" id="signupPassword" placeholder="Enter Password">
+    <span class="eye" onclick="togglePassword('signupPassword',this)">👁</span></div>
+    <button type="button" id="signupBtn">GET STARTED</button>
+    <button type="button" class="google-btn" id="googleSignupBtn">SIGN UP WITH GOOGLE</button>
+    <p>Already have account? <span class="link" id="showLogin">Login</span></p>
+    <p id="signupMsg" class="msg"></p>
+  </div>
+</div>
+</section>
+<section id="dashboardScreen" class="screen">
+  <div class="dashboard">
+    <nav>
+      <div class="logo">Flora</div>
+      <ul>
+        <li onclick="showDashSection('detailBox')">Flower Collection</li>
+        <li onclick="showDashSection('speciesBox')">Species</li>
+        <li onclick="showDashSection('aboutBox')">About</li>
+        <li onclick="showDashSection('blogBox')">Blog</li>
+        <li onclick="showDashSection('profileBox')">Profile</li>
+      </ul>
+    </nav>
+<div class="hero">
+  <div class="left">
+    <p id="heroFamily">✦ Asteraceae</p>
+    <h1 id="heroName">Dahlia</h1>
+    <p id="heroDesc">The dahlia is a beautiful flower with smooth petals and elegant colors. Click any flower collection card to change this front page.</p>
+  </div>
+  <div class="flower">
+    <img id="heroImage" src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80">
+  </div>
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=500&q=80">
+    <h2>Flower Collection</h2>
+    <p>Click below to see more flower collections. Then click any flower to show it like this front page.</p>
+    <button type="button" onclick="showDashSection('detailBox')">View Flower Collection</button>
+  </div>
+</div>
+<div id="detailBox" class="section-box">
+  <h2>More Flower Collection</h2>
+  <p>Click <b>View More</b> on any flower. That flower will open like the Dahlia front page with full flower information.</p>
+  <div class="collection-grid" id="collectionGrid">
+  </div>
+</div>
+<div id="selectedFlowerBox" class="section-box">
+  <h2>Selected Flower Details</h2>
+  <div class="selected-card">
+    <img id="selectedImage" src="">
+    <div>
+      <p id="selectedFamily"></p>
+      <h2 id="selectedName"></h2>
+      <p id="selectedDesc"></p>
+      <div class="info-list"><p><b>Color:</b> 
+        <span id="selectedColor">
+        </span>
+      </p>
+      <p><b>Meaning:</b> 
+        <span id="selectedMeaning">
+        </span>
+      </p>
+      <p><b>Care:</b>
+         <span id="selectedCare">
+         </span>
+        </p>
+        <p><b>Best Use:</b> 
+          <span id="selectedUse">
+          </span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="speciesBox" class="section-box">
+  <h2>Flower Species</h2>
+  <p>Explore more flower species with family, color, meaning and care details.</p>
+  <div class="species-grid">
+    <div class="species-card">
+      <h3>Dahlia</h3>
+      <p><b>Family:</b> Asteraceae</p>
+      <p><b>Meaning:</b> Elegance and inner strength.</p>
+      <p><b>Care:</b> Morning sunlight and rich soil.</p>
+    </div>
+    <div class="species-card">
+      <h3>Rose</h3>
+      <p><b>Family:</b> Rosaceae</p>
+      <p><b>Meaning:</b> Love, beauty and celebration.</p>
+      <p><b>Care:</b> 6 hours sunlight and regular pruning.</p>
+    </div>
+    <div class="species-card">
+      <h3>Lotus</h3>
+      <p><b>Family:</b> Nelumbonaceae</p>
+      <p><b>Meaning:</b> Purity and spiritual growth.</p>
+      <p><b>Care:</b> Grows best in water with sunlight.</p>
+    </div>
+    <div class="species-card">
+      <h3>Sunflower</h3>
+      <p><b>Family:</b> Asteraceae</p>
+      <p><b>Meaning:</b> Positivity and confidence.</p>
+      <p><b>Care:</b> Full sunlight and deep watering.</p>
+    </div>
+    <div class="species-card">
+      <h3>Tulip</h3>
+      <p><b>Family:</b> Liliaceae</p>
+      <p><b>Meaning:</b> Fresh beginning and care.</p>
+      <p><b>Care:</b> Cool climate and well-drained soil.</p>
+    </div>
+    <div class="species-card">
+      <h3>Orchid</h3>
+      <p><b>Family:</b> Orchidaceae</p>
+      <p><b>Meaning:</b> Luxury and elegance.</p>
+      <p><b>Care:</b> Bright indirect light and less water.</p>
+    </div>
+    <div class="species-card">
+      <h3>Jasmine</h3>
+      <p><b>Family:</b> Oleaceae</p>
+      <p><b>Meaning:</b> Peace, purity and fragrance.</p>
+      <p><b>Care:</b> Warm climate and regular watering.</p>
+    </div>
+    <div class="species-card">
+      <h3>Hibiscus</h3>
+      <p><b>Family:</b> Malvaceae</p>
+      <p><b>Meaning:</b> Beauty and delicate charm.</p>
+      <p><b>Care:</b> Direct sunlight and moist soil.</p>
+    </div>
+  </div>
+</div>
+<div id="aboutBox" class="section-box">
+  <h2>About Flora</h2>
+  <p>Flora is a modern animated flower exploration website with Firebase login, Google authentication, editable profile and interactive flower collection pages.</p>
+  <ul class="about-list">
+    <li>Discover popular flowers with image, family, color, meaning and care details.</li>
+    <li>Click any flower collection card to show that flower as the main front-page flower.</li>
+    <li>Use the Species section to learn about more flowers like Dahlia, Rose, Lotus, Jasmine and Hibiscus.</li>
+    <li>Use the Blog section to read simple gardening tips.</li>
+    <li>Manage your profile with name, email, avatar image and password update.</li>
+  </ul>
+</div>
+<div id="blogBox" class="section-box">
+  <h2>Blog</h2>
+  <p>Click any blog title below to open full tips.</p>
+  <div class="blog-grid"><div class="blog-card">
+    <h3>🌸 Grow Flowers at Home</h3>
+    <p>Beginner-friendly tips for growing flowers in pots and gardens.</p>
+    <span class="blog-link" onclick="openBlog('grow')">Read Tips →</span>
+  </div>
+  <div class="blog-card">
+    <h3>🌼 Best Flowers for Decoration</h3>
+    <p>Choose colorful flowers for home, events and gifting.</p>
+    <span class="blog-link" onclick="openBlog('decor')">Read Tips →</span>
+  </div>
+  <div class="blog-card">
+    <h3>🌺 Dahlia Plant Care</h3>
+    <p>Learn how to care for Dahlia plants beautifully.</p>
+    <span class="blog-link" onclick="openBlog('dahlia')">Read Tips →</span>
+  </div>
+  <div class="blog-card">
+    <h3>🌻 Sunflower Care</h3>
+    <p>Simple care guide for bright sunflower plants.</p>
+    <span class="blog-link" onclick="openBlog('sunflower')">Read Tips →</span>
+  </div>
+</div>
+<div id="blogDetail" class="blog-detail">
+</div>
+</div>
+<div id="profileBox" class="profile section-box">
+  <h2>Profile Section</h2>
+  <div class="profile-grid"><div>
+    <div class="profile-avatar" id="profileAvatar">U</div>
+    <p>Current Name: <span id="userName"></span></p>
+    <p>Current Email: <span id="userEmail"></span></p>
+    <label class="form-label">Edit Name</label>
+    <input type="text" id="editName" placeholder="Enter new name">
+    <label class="form-label">Edit Email</label>
+    <input type="email" id="editEmail" placeholder="Enter new email">
+    <label class="form-label">Avatar Image URL</label>
+    <input type="text" id="editAvatar" placeholder="Paste image URL for profile avatar">
+    <button type="button" class="update-btn" id="updateProfileBtn">Update Profile</button>
+    <p class="notice">Profile name, email and avatar can be updated here.</p>
+  </div>
+  <div>
+    <h3>Change Password</h3>
+    <p class="notice">Enter your new password two times and click Update Password.</p>
+    <label class="form-label">Create New Password</label>
+    <input type="password" id="newPassword" placeholder="Create new password">
+    <label class="form-label">Re-enter New Password</label>
+    <input type="password" id="confirmPassword" placeholder="Re-enter new password">
+    <button type="button" class="update-btn" id="updatePasswordBtn">Update Password</button>
+    <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+    <p id="profileMsg" class="msg"></p>
+  </div>
+</div>
+</div>
+</div>
+</section>
+<script>
+const loginScreen=document.getElementById("loginScreen"),signupScreen=document.getElementById("signupScreen"),dashboardScreen=document.getElementById("dashboardScreen");
+function showScreen(screen){loginScreen.classList.remove("active");signupScreen.classList.remove("active");dashboardScreen.classList.remove("active");screen.classList.add("active")}
+function togglePassword(id,icon){const input=document.getElementById(id);input.type=input.type==="password"?"text":"password";icon.textContent=input.type==="password"?"👁":"🙈"}
+function showDashSection(id){document.querySelectorAll(".section-box").forEach(box=>box.classList.remove("show"));const box=document.getElementById(id);box.classList.add("show");setTimeout(()=>box.scrollIntoView({behavior:"smooth",block:"start"}),100)}
+document.getElementById("showSignup").onclick=()=>showScreen(signupScreen);document.getElementById("showLogin").onclick=()=>showScreen(loginScreen);
+function openBlog(type){const blog=document.getElementById("blogDetail");const data={grow:{title:"🌸 5 Tips to Grow Flowers at Home",tips:["Choose a pot with drainage holes.","Use healthy soil mixed with compost.","Keep flowers where they get enough sunlight.","Water when the top soil becomes dry; do not over-water.","Remove dry leaves and dead flowers to help new growth."]},decor:{title:"🌼 Best Flowers for Decoration",tips:["Use roses for romantic decoration.","Use lilies and orchids for premium indoor decoration.","Use sunflowers for bright and cheerful decoration.","Use tulips for simple spring-style decoration.","Mix colors based on your room or event theme."]},dahlia:{title:"🌺 How to Care for Dahlia Plants",tips:["Plant Dahlia in rich and well-drained soil.","Give morning sunlight and protect from harsh afternoon heat.","Water deeply but avoid water logging.","Support tall Dahlia stems with sticks.","Cut faded flowers to encourage more blooms."]},sunflower:{title:"🌻 Why Sunflowers Need Full Sunlight",tips:["Sunflowers grow best with 6 to 8 hours sunlight.","Use deep pots because roots grow long.","Water regularly during hot days.","Keep them in open areas for strong stems.","Sunlight helps produce bigger and brighter flowers."]}};const item=data[type];blog.innerHTML=`<h3>${item.title}</h3><ol>${item.tips.map(t=>`<li>${t}</li>`).join("")}</ol>`;blog.classList.add("show");blog.scrollIntoView({behavior:"smooth",block:"start"})}
+const flowers=[
+{name:"Dahlia",family:"✦ Asteraceae",color:"Pink, red, white, purple, yellow",meaning:"Elegance, creativity and inner strength",care:"Needs morning sunlight, rich soil and regular watering.",use:"Garden decoration, bouquets and flower shows",img:"https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80",desc:"Dahlia is a beautiful decorative garden flower with layered petals and elegant colors. It is loved for its premium look and bright garden beauty."},
+{name:"Rainbow Rose",family:"✦ Rosaceae",color:"Multi-color petals",meaning:"Joy, creativity and celebration",care:"Keep in clean water and indirect sunlight.",use:"Gifts, celebrations and decoration",img:"https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=700&q=80",desc:"Rainbow roses are famous for their bright multi-color petals. They look magical and are perfect for celebrations and creative decoration."},
+{name:"California Poppy",family:"✦ Papaveraceae",color:"Orange and golden yellow",meaning:"Peace, happiness and hope",care:"Needs full sunlight and dry soil.",use:"Warm gardens and natural landscapes",img:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80",desc:"California poppies are golden-orange flowers that love sunlight. They bring a peaceful and happy look to gardens."},
+{name:"Tulip",family:"✦ Liliaceae",color:"Red, pink, yellow, white",meaning:"Love, care and fresh beginnings",care:"Grow in cool weather with well-drained soil.",use:"Spring gardens, bouquets and decoration",img:"https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=700&q=80",desc:"Tulips are elegant spring flowers with smooth cup-shaped petals. They are popular for fresh beginnings and colorful gardens."},
+{name:"Sunflower",family:"✦ Asteraceae",color:"Yellow petals with brown center",meaning:"Positivity, confidence and energy",care:"Needs full sunlight and regular watering.",use:"Home gardens, farms and cheerful decoration",img:"https://images.unsplash.com/photo-1563241527-3004b7be0ffd?auto=format&fit=crop&w=700&q=80",desc:"Sunflowers are bright yellow flowers that face the sun. They bring positive energy and a cheerful mood to any place."},
+{name:"Lotus",family:"✦ Nelumbonaceae",color:"Pink, white and light purple",meaning:"Purity, strength and spiritual growth",care:"Grows in ponds or water containers with sunlight.",use:"Water gardens, ponds and peaceful decoration",img:"https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=700&q=80",desc:"Lotus is a graceful water flower. It grows beautifully in ponds and symbolizes purity and strength."},
+{name:"Orchid",family:"✦ Orchidaceae",color:"Purple, white, pink and yellow",meaning:"Luxury, beauty and elegance",care:"Needs bright indirect light and less water.",use:"Indoor decoration, gifting and premium floral displays",img:"https://images.unsplash.com/photo-1501973931234-5ac2964cd94a?auto=format&fit=crop&w=700&q=80",desc:"Orchids are premium decorative flowers. Their elegant shape and colors make them perfect for indoor decoration."}
+];
+function renderCollection(){const grid=document.getElementById("collectionGrid");grid.innerHTML="";flowers.forEach((f,index)=>{grid.innerHTML+=`<div class="flower-card"><img src="${f.img}"><h3>${f.name}</h3><span class="tag">${f.family.replace('✦ ','')}</span><span class="tag">${f.color.split(',')[0]}</span><p>${f.desc}</p><button type="button" class="small-btn" onclick="selectFlower(${index})">View More</button></div>`})}
+function selectFlower(index){const f=flowers[index];document.getElementById("heroFamily").innerText=f.family;document.getElementById("heroName").innerText=f.name;document.getElementById("heroDesc").innerText=f.desc;document.getElementById("heroImage").src=f.img;document.getElementById("selectedImage").src=f.img;document.getElementById("selectedFamily").innerText=f.family;document.getElementById("selectedName").innerText=f.name;document.getElementById("selectedDesc").innerText=f.desc;document.getElementById("selectedColor").innerText=f.color;document.getElementById("selectedMeaning").innerText=f.meaning;document.getElementById("selectedCare").innerText=f.care;document.getElementById("selectedUse").innerText=f.use;showDashSection("selectedFlowerBox")}
+renderCollection();selectFlower(0);
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  sendPasswordResetEmail,
+  signOut,
+  onAuthStateChanged,
+  updateProfile,
+  updatePassword,
+  updateEmail,
+  EmailAuthProvider,
+  reauthenticateWithCredential,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyCHn_UmheFqd_Par--YdIZl6GEx6fD6gYs",
+  authDomain:"login-a16e9.firebaseapp.com",
+  projectId:"login-a16e9",
+  storageBucket:"login-a16e9.firebasestorage.app",
+  messagingSenderId:"742710438910",
+  appId:"1:742710438910:web:25657432e42bfb6b25eeaf",
+  measurementId:"G-CEKB9C8C3C"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+setPersistence(auth,browserLocalPersistence).catch(console.error);
+const provider=new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
+let currentUser=null;
+
+function authErrorMessage(error){
+  const code=error?.code || "";
+  if(code==="auth/email-already-in-use") return "This email is already registered. Please login instead.";
+  if(code==="auth/invalid-email") return "Please enter a valid email address.";
+  if(code==="auth/weak-password") return "Password must be at least 6 characters.";
+  if(code==="auth/missing-password") return "Please enter password.";
+  if(code==="auth/invalid-credential" || code==="auth/wrong-password" || code==="auth/user-not-found") return "Invalid email or password. Please check and try again.";
+  if(code==="auth/popup-blocked") return "Google popup is blocked. Please allow popups for this site and try again.";
+  if(code==="auth/popup-closed-by-user") return "Google login window was closed. Please try again.";
+  if(code==="auth/unauthorized-domain") return "Firebase blocked this domain. Open with Live Server / localhost and add localhost in Firebase Authorized domains.";
+  if(code==="auth/network-request-failed") return "Network error. Please check internet and try again.";
+  return error?.message || "Something went wrong. Please try again.";
+}
+
+function openDashboard(user){
+  currentUser=user;
+  setProfileData(user);
+  showScreen(dashboardScreen);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function googleAuth(){
+  const loginMsg=document.getElementById("loginMsg");
+  const signupMsg=document.getElementById("signupMsg");
+  try{
+    loginMsg.innerText="Opening Google sign-in...";
+    signupMsg.innerText="Opening Google sign-in...";
+    const result=await signInWithPopup(auth,provider);
+    openDashboard(result.user);
+  }catch(error){
+    console.error(error);
+    let msg=authErrorMessage(error);
+    if(location.protocol==="file:"){
+      msg+="\n\nImportant: Google login will not work from file:/// path. Open this HTML using VS Code Live Server.";
+    }
+    msg+="\n\nFirebase check: Authentication → Sign-in method → Google enabled, and Authorized domains should contain localhost and 127.0.0.1.";
+    loginMsg.innerText=msg;
+    signupMsg.innerText=msg;
+    alert(msg);
+  }
+}
+
+document.getElementById("signupBtn").onclick=async()=>{
+  const signupMsg=document.getElementById("signupMsg");
+  try{
+    const name=document.getElementById("signupName").value.trim();
+    const email=document.getElementById("signupEmail").value.trim();
+    const password=document.getElementById("signupPassword").value;
+    if(!name||!email||!password){signupMsg.innerText="Please fill name, email and password";return}
+    signupMsg.innerText="Creating account...";
+    const userData=await createUserWithEmailAndPassword(auth,email,password);
+    try{await updateProfile(userData.user,{displayName:name})}catch(profileError){console.warn(profileError)}
+    await userData.user.reload();
+    openDashboard(auth.currentUser || userData.user);
+    signupMsg.innerText="Signup successful ✅";
+  }catch(error){
+    console.error(error);
+    signupMsg.innerText=authErrorMessage(error);
+  }
+};
+
+document.getElementById("loginBtn").onclick=async()=>{
+  const loginMsg=document.getElementById("loginMsg");
+  try{
+    const email=document.getElementById("loginEmail").value.trim();
+    const password=document.getElementById("loginPassword").value;
+    if(!email||!password){loginMsg.innerText="Please enter email and password";return}
+    loginMsg.innerText="Logging in...";
+    const result=await signInWithEmailAndPassword(auth,email,password);
+    openDashboard(result.user);
+    loginMsg.innerText="Login successful ✅";
+  }catch(error){
+    console.error(error);
+    loginMsg.innerText=authErrorMessage(error);
+  }
+};
+
+document.getElementById("googleBtn").onclick=googleAuth;
+document.getElementById("googleSignupBtn").onclick=googleAuth;
+
+document.getElementById("forgotBtn").onclick=async()=>{
+  const loginMsg=document.getElementById("loginMsg");
+  try{
+    let email=document.getElementById("loginEmail").value.trim();
+    if(!email){
+      email=prompt("Enter your registered email address:");
+      if(!email){loginMsg.innerText="Please enter your registered email first.";return}
+    }
+    loginMsg.innerText="Sending password reset email...";
+    await sendPasswordResetEmail(auth,email,{url:window.location.origin || window.location.href});
+    loginMsg.innerText="Password reset link sent ✅ Check Inbox, Spam and Promotions.";
+    alert("Password reset email sent ✅ Check your Gmail Inbox, Spam or Promotions.");
+  }catch(error){
+    console.error(error);
+    let msg=authErrorMessage(error);
+    if(location.protocol==="file:") msg+=" Open with VS Code Live Server / localhost, not file:/// path.";
+    loginMsg.innerText="Forgot password error: "+msg;
+  }
+};
+
+document.getElementById("logoutBtn").onclick=async()=>{await signOut(auth)};
+
+document.getElementById("updatePasswordBtn").onclick=async()=>{
+  const profileMsg=document.getElementById("profileMsg");
+  try{
+    const password=document.getElementById("newPassword").value;
+    const confirmPassword=document.getElementById("confirmPassword").value;
+    if(!currentUser){profileMsg.innerText="Please login first";return}
+    if(!password||!confirmPassword){profileMsg.innerText="Please enter and re-enter new password";return}
+    if(password!==confirmPassword){profileMsg.innerText="New password and re-enter password do not match";return}
+    if(password.length<6){profileMsg.innerText="Password must be at least 6 characters";return}
+    await updatePassword(currentUser,password);
+    profileMsg.innerText="Password updated successfully ✅";
+    document.getElementById("newPassword").value="";
+    document.getElementById("confirmPassword").value="";
+  }catch(error){
+    console.error(error);
+    if(error.code==="auth/requires-recent-login"){
+      profileMsg.innerText="For Firebase security, password change needs a fresh login. Logout, login again, then update password immediately.";
+    }else{
+      profileMsg.innerText="Password update error: "+authErrorMessage(error);
+    }
+  }
+};
+
+async function reLoginForEmailChange(){
+  const currentPassword=prompt("Enter your current password to update email:");
+  if(!currentPassword) return false;
+  const credential=EmailAuthProvider.credential(currentUser.email,currentPassword);
+  await reauthenticateWithCredential(currentUser,credential);
+  return true;
+}
+
+document.getElementById("updateProfileBtn").onclick=async()=>{
+  const profileMsg=document.getElementById("profileMsg");
+  try{
+    const newName=document.getElementById("editName").value.trim();
+    const newEmail=document.getElementById("editEmail").value.trim();
+    const avatar=document.getElementById("editAvatar").value.trim();
+    if(!currentUser){profileMsg.innerText="Please login first";return}
+    profileMsg.innerText="Updating profile...";
+    if(newName||avatar){await updateProfile(currentUser,{displayName:newName || currentUser.displayName, photoURL:avatar || currentUser.photoURL})}
+    if(newEmail&&newEmail!==currentUser.email){
+      await reLoginForEmailChange();
+      await updateEmail(currentUser,newEmail);
+    }
+    await currentUser.reload();
+    currentUser=auth.currentUser;
+    setProfileData(currentUser);
+    profileMsg.innerText="Profile updated successfully ✅";
+  }catch(error){
+    console.error(error);
+    profileMsg.innerText="Profile update error: "+authErrorMessage(error);
+  }
+};
+
+function setProfileData(user){
+  const name=user.displayName || "Flora User";
+  document.getElementById("userName").innerText=name;
+  document.getElementById("userEmail").innerText=user.email || "Google User";
+  document.getElementById("editName").value=name;
+  document.getElementById("editEmail").value=user.email || "";
+  document.getElementById("editAvatar").value=user.photoURL || "";
+  const avatar=document.getElementById("profileAvatar");
+  if(user.photoURL){avatar.innerHTML=`<img src="${user.photoURL}" alt="Avatar">`}
+  else{avatar.innerText=name.charAt(0).toUpperCase()}
+}
+
+onAuthStateChanged(auth,(user)=>{
+  if(user){openDashboard(user)}
+  else{currentUser=null;showScreen(loginScreen)}
+});
+</script>
+</body>
+</html>

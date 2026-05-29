@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flora Firebase Website</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#050505;color:white;overflow-x:hidden}
+.screen{display:none}
+.active{display:block}
+
+.auth-container{
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(40,0,60,.75),rgba(0,0,0,.8)),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.auth-box{
+  width:420px;
+  padding:45px;
+  border-radius:30px;
+  background:rgba(255,255,255,.14);
+  backdrop-filter:blur(18px);
+  box-shadow:0 25px 60px rgba(0,0,0,.45);
+  text-align:center;
+  animation:fadeIn .7s ease;
+}
+
+.auth-box h1{font-size:44px;margin-bottom:10px}
+.auth-box p{margin:15px 0;color:#eee}
+
+.input-box{position:relative}
+input{
+  width:100%;
+  padding:15px;
+  margin:12px 0;
+  border:none;
+  border-radius:30px;
+  outline:none;
+}
+.eye{
+  position:absolute;
+  right:18px;
+  top:27px;
+  color:#333;
+  cursor:pointer;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:30px;
+  margin-top:14px;
+  background:linear-gradient(90deg,#ec4899,#7e22ce);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{transform:scale(1.04)}
+.google-btn{background:white;color:#222}
+.link{color:#ffd6ff;cursor:pointer;font-weight:bold}
+.msg{font-weight:bold;color:#ffdddd}
+
+.dashboard{
+  min-height:100vh;
+  background:#050505;
+  padding:35px 8%;
+}
+
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:55px;
+}
+.logo{font-size:28px;font-weight:bold;color:#f9a8d4}
+nav ul{display:flex;gap:28px;list-style:none}
+nav li{cursor:pointer;color:#ddd}
+nav li:hover{color:#f9a8d4}
+
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1.2fr 1fr;
+  gap:35px;
+  align-items:center;
+}
+
+.left h1{
+  font-size:75px;
+  color:#f9a8d4;
+  font-weight:300;
+}
+.left p,.card p{color:#bbb;line-height:1.8;margin:18px 0}
+
+.flower{text-align:center;animation:float 3s infinite ease-in-out}
+.flower img{
+  width:100%;
+  max-width:430px;
+  filter:drop-shadow(0 0 45px #ec4899);
+}
+
+.card,.section-box,.profile{
+  background:#141414;
+  padding:28px;
+  border-radius:22px;
+}
+.card img{width:100%;border-radius:18px;margin-bottom:20px}
+
+.profile{
+  margin-top:50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#111827;
+}
+.profile span{color:#f9a8d4}
+.logout-btn{width:150px;background:#ef4444}
+
+.section-box{
+  margin-top:45px;
+  display:none;
+  animation:fadeIn .5s ease;
+}
+.section-box.show{display:block}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:18px;
+  margin-top:20px;
+}
+.gallery img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  border-radius:16px;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-20px)}
+}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  .left h1{font-size:52px}
+  nav{flex-direction:column;gap:20px}
+  .profile{flex-direction:column;gap:20px}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginScreen" class="screen active">
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1>Welcome</h1>
+      <p>Have a great journey ahead...</p>
+
+      <input type="email" id="loginEmail" placeholder="Enter Email">
+
+      <div class="input-box">
+        <input type="password" id="loginPassword" placeholder="Enter Password">
+        <span class="eye" onclick="togglePassword('loginPassword',this)">👁</span>
+      </div>
+
+      <button id="loginBtn">SIGN IN</button>
+      <button class="google-btn" id="googleBtn">SIGN IN WITH GOOGLE</button>
+
+      <p>Don't have account? <span class="link" id="showSignup">Sign Up</span></p>
+      <p><span class="link" id="forgotBtn">Forgot Password?</span></p>
+
+      <p id="loginMsg" class="msg"></p>
+    </div>
+  </div>
+</section>
+
+<section id="signupScreen" class="screen">
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1>Create Account</h1>
+      <p>Start your learning journey</p>
+
+      <input type="text" id="signupName" placeholder="Full Name">
+      <input type="email" id="signupEmail" placeholder="Enter Email">
+
+      <div class="input-box">
+        <input type="password" id="signupPassword" placeholder="Enter Password">
+        <span class="eye" onclick="togglePassword('signupPassword',this)">👁</span>
+      </div>
+
+      <button id="signupBtn">GET STARTED</button>
+      <button class="google-btn" id="googleSignupBtn">SIGN UP WITH GOOGLE</button>
+
+      <p>Already have account? <span class="link" id="showLogin">Login</span></p>
+      <p id="signupMsg" class="msg"></p>
+    </div>
+  </div>
+</section>
+
+<section id="dashboardScreen" class="screen">
+  <div class="dashboard">
+    <nav>
+      <div class="logo">Flora</div>
+      <ul>
+        <li onclick="showDashSection('speciesBox')">Species</li>
+        <li onclick="showDashSection('aboutBox')">About</li>
+        <li onclick="showDashSection('blogBox')">Blog</li>
+      </ul>
+    </nav>
+
+    <div class="hero">
+      <div class="left">
+        <p>✦ Asteraceae</p>
+        <h1>Dahlia</h1>
+        <p>The dahlia is a beautiful flower with smooth petals and elegant colors. This dashboard appears after successful Firebase login.</p>
+      </div>
+
+      <div class="flower">
+        <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=700&q=80">
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=500&q=80">
+        <h2>Flower Collection</h2>
+        <p>Professional animated dashboard with Firebase Authentication, Google Login and smooth animations.</p>
+        <button onclick="showDashSection('detailBox')">View Detail</button>
+      </div>
+    </div>
+
+    <div id="detailBox" class="section-box">
+      <h2>Dahlia Details</h2>
+      <p>Dahlias are colorful flowers from the Asteraceae family. They are famous for decorative petals and garden beauty.</p>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=500&q=80">
+        <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80">
+        <img src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=500&q=80">
+      </div>
+    </div>
+
+    <div id="speciesBox" class="section-box">
+      <h2>Flower Species</h2>
+      <p>Dahlia, Rose, Daisy, Sunflower, Lily, Tulip and Orchid are popular flower species.</p>
+    </div>
+
+    <div id="aboutBox" class="section-box">
+      <h2>About Flora</h2>
+      <p>Flora is a modern flower exploration website with Firebase login and animated dashboard UI.</p>
+    </div>
+
+    <div id="blogBox" class="section-box">
+      <h2>Blog</h2>
+      <p>🌸 5 tips to grow flowers at home.<br>🌼 Best flowers for decoration.<br>🌺 How to care for Dahlia plants.</p>
+    </div>
+
+    <div class="profile">
+      <div>
+        <h2>User Profile</h2>
+        <p>Email: <span id="userEmail"></span></p>
+      </div>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </div>
+</section>
+
+<script>
+const loginScreen=document.getElementById("loginScreen");
+const signupScreen=document.getElementById("signupScreen");
+const dashboardScreen=document.getElementById("dashboardScreen");
+
+function showScreen(screen){
+  loginScreen.classList.remove("active");
+  signupScreen.classList.remove("active");
+  dashboardScreen.classList.remove("active");
+  screen.classList.add("active");
+}
+
+function togglePassword(id,icon){
+  const input=document.getElementById(id);
+  input.type=input.type==="password"?"text":"password";
+  icon.textContent=input.type==="password"?"👁":"🙈";
+}
+
+function showDashSection(id){
+  document.querySelectorAll(".section-box").forEach(box=>box.classList.remove("show"));
+  document.getElementById(id).classList.add("show");
+}
+
+document.getElementById("showSignup").onclick=()=>showScreen(signupScreen);
+document.getElementById("showLogin").onclick=()=>showScreen(loginScreen);
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  sendPasswordResetEmail,
+  signOut,
+  onAuthStateChanged,
+  updateProfile
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCHn_UmheFqd_Par--YdIZl6GEx6fD6gYs",
+  authDomain: "login-a16e9.firebaseapp.com",
+  projectId: "login-a16e9",
+  storageBucket: "login-a16e9.firebasestorage.app",
+  messagingSenderId: "742710438910",
+  appId: "1:742710438910:web:25657432e42bfb6b25eeaf",
+  measurementId: "G-CEKB9C8C3C"
+};
+
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const provider=new GoogleAuthProvider();
+
+async function googleAuth(){
+  try{
+    await signInWithPopup(auth,provider);
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+document.getElementById("signupBtn").onclick=async()=>{
+  try{
+    const name=document.getElementById("signupName").value;
+    const email=document.getElementById("signupEmail").value;
+    const password=document.getElementById("signupPassword").value;
+
+    const userData=await createUserWithEmailAndPassword(auth,email,password);
+    await updateProfile(userData.user,{displayName:name});
+
+    document.getElementById("signupMsg").innerText="Signup Successful ✅";
+  }catch(error){
+    document.getElementById("signupMsg").innerText=error.message;
+  }
+};
+
+document.getElementById("loginBtn").onclick=async()=>{
+  try{
+    const email=document.getElementById("loginEmail").value;
+    const password=document.getElementById("loginPassword").value;
+
+    await signInWithEmailAndPassword(auth,email,password);
+  }catch(error){
+    document.getElementById("loginMsg").innerText=error.message;
+  }
+};
+
+document.getElementById("googleBtn").onclick=googleAuth;
+document.getElementById("googleSignupBtn").onclick=googleAuth;
+
+document.getElementById("forgotBtn").onclick=async()=>{
+  try{
+    const email=document.getElementById("loginEmail").value;
+    await sendPasswordResetEmail(auth,email);
+    alert("Password reset email sent");
+  }catch(error){
+    alert(error.message);
+  }
+};
+
+document.getElementById("logoutBtn").onclick=async()=>{
+  await signOut(auth);
+};
+
+onAuthStateChanged(auth,(user)=>{
+  if(user){
+    document.getElementById("userEmail").innerText=user.email;
+    showScreen(dashboardScreen);
+  }else{
+    showScreen(loginScreen);
+  }
+});
+</script>
+
+</body>
+</html>
